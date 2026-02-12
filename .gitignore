@@ -1,0 +1,19 @@
+# Dockerのデータ（個人環境のDB中身は不要）
+db_data/
+
+data/
+
+# Pythonの一時ファイル
+*.pyc
+
+__pycache__/
+
+# 学習結果のレポート画像
+learning_report.png
+test_digit.png
+
+# モデルの重み（非常に重いため。配布したい場合は除外しても良いですが、基本はアップしません）
+mnist_model.pth
+
+# 環境設定ファイル
+.env

@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # ---------------------------------------------------------
+  # AIアプリ (Flask) コンテナ
+  # ---------------------------------------------------------
+  web:
+    build: .
+    volumes:
+      - .:/app  # 「今のフォルダ」を「コンテナの/app」に同期させる
+    container_name: mnist-app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    environment:
+      # アプリがDBに接続するための設定（dbサービス名を使用）
+      - DATABASE_URL=postgresql://user:password@db:5432/mnist_db
+    # コード変更を即座に反映したい場合は以下のコメントを外すと便利です
+    # volumes:
+    #   - .:/app
+
+  # ---------------------------------------------------------
+  # データベース (PostgreSQL) コンテナ
+  # ---------------------------------------------------------
+  db:
+    image: postgres:15-alpine
+    container_name: mnist-db
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=mnist_db
+    volumes:
+      # 【重要】自分のPC上のフォルダにデータを保存し、コンテナを消しても戦歴を残す
+      - ./db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+# 永続化のためのボリューム定義
+volumes:
+  db_data:
